@@ -32,7 +32,7 @@
       --danger-line: rgba(239, 68, 68, 0.42);
       --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       --font-mono: "JetBrains Mono", "SFMono-Regular", ui-monospace, Menlo, Monaco, Consolas, monospace;
-      --header-h: 54px;
+      --header-h: 50px;
       --mobile-tab-h: 54px;
       --safe-top: env(safe-area-inset-top, 0px);
       --safe-right: env(safe-area-inset-right, 0px);
@@ -70,7 +70,7 @@
         radial-gradient(860px 400px at 88% -6%, rgba(20, 184, 166, 0.06), transparent 65%);
     }
 
-    button, input, a {
+    button, input, select, a {
       font-family: inherit;
       color: inherit;
     }
@@ -80,6 +80,7 @@
        ========================================================================= */
     body.vault-locked #desktop-header,
     body.vault-locked #workspace-shell,
+    body.vault-locked #scope-overview-backdrop,
     body.vault-locked #btn-mobile-switch-pill,
     body.vault-locked #mobile-app-drawer,
     body.vault-locked #mobile-bottom-tabs {
@@ -283,9 +284,7 @@
     #desktop-header {
       height: var(--header-h);
       min-height: var(--header-h);
-      background: var(--glass-dark);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      background: var(--bg-panel);
       border-bottom: 1px solid var(--line-subtle);
       display: flex;
       align-items: center;
@@ -298,14 +297,14 @@
     .brand-cluster {
       display: flex;
       align-items: center;
-      gap: 9px;
+      gap: 8px;
       min-width: 0;
       flex-shrink: 1;
     }
 
     .brand-glyph {
-      width: 32px;
-      height: 32px;
+      width: 30px;
+      height: 30px;
       border-radius: 8px;
       background: linear-gradient(145deg, #172235, #0b101b);
       border: 1px solid var(--amber-line);
@@ -320,7 +319,7 @@
     }
 
     .brand-copy h1 {
-      font-size: 0.9rem;
+      font-size: 0.86rem;
       font-weight: 650;
       letter-spacing: -0.015em;
       color: var(--text-hi);
@@ -331,7 +330,7 @@
 
     .brand-sub {
       font-family: var(--font-mono);
-      font-size: 0.66rem;
+      font-size: 0.64rem;
       color: var(--text-mid);
       white-space: nowrap;
       overflow: hidden;
@@ -342,7 +341,7 @@
       display: flex;
       align-items: center;
       gap: 3px;
-      background: var(--bg-panel);
+      background: var(--bg-void);
       border: 1px solid var(--line-subtle);
       border-radius: 9px;
       padding: 3px;
@@ -355,9 +354,9 @@
       background: transparent;
       color: var(--text-mid);
       font-family: var(--font-mono);
-      font-size: 0.69rem;
+      font-size: 0.67rem;
       font-weight: 500;
-      padding: 5px 7px;
+      padding: 4px 7px;
       border-radius: 6px;
       cursor: pointer;
       white-space: nowrap;
@@ -382,10 +381,32 @@
       flex-shrink: 0;
     }
 
+    .scope-btn {
+      appearance: none;
+      border: 1px solid var(--amber-line);
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.18), rgba(20, 184, 166, 0.14));
+      color: #fde68a;
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      font-weight: 600;
+      padding: 5px 9px;
+      border-radius: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.14s ease;
+    }
+
+    .scope-btn:hover,
+    .scope-btn.active {
+      background: var(--amber);
+      color: #090d14;
+      border-color: var(--amber);
+    }
+
     .gpu-badge {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       padding: 4px 8px;
       border-radius: 999px;
       background: var(--teal-soft);
@@ -431,7 +452,7 @@
       color: var(--text-hi);
       font-family: var(--font-mono);
       font-size: 0.69rem;
-      padding: 5px 8px;
+      padding: 4px 8px;
       border-radius: 6px;
       cursor: pointer;
       text-decoration: none;
@@ -463,6 +484,46 @@
       background: rgba(245, 158, 11, 0.24);
     }
 
+    .tour-btn {
+      border-color: rgba(245, 158, 11, 0.34);
+      background: rgba(245, 158, 11, 0.10);
+      color: #fde68a;
+      font-weight: 600;
+    }
+
+    .tour-btn:hover {
+      background: rgba(245, 158, 11, 0.22);
+      border-color: var(--amber);
+    }
+
+    .hud-select {
+      appearance: none;
+      background: var(--bg-elev);
+      border: 1px solid var(--line-strong);
+      color: var(--text-hi);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      padding: 4px 22px 4px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+      max-width: 235px;
+      background-image: linear-gradient(45deg, transparent 50%, #94a3b8 50%), linear-gradient(135deg, #94a3b8 50%, transparent 50%);
+      background-position: calc(100% - 11px) 52%, calc(100% - 7px) 52%;
+      background-size: 4px 4px, 4px 4px;
+      background-repeat: no-repeat;
+    }
+
+    .hud-select:focus {
+      outline: none;
+      border-color: var(--amber);
+    }
+
+    .hud-select.toy-jump-select {
+      border-color: var(--teal-line);
+      background-color: rgba(20, 184, 166, 0.10);
+      color: #99f6e4;
+    }
+
     /* =========================================================================
        WORKSPACE SHELL
        ========================================================================= */
@@ -476,8 +537,8 @@
     }
 
     #left-sidebar {
-      width: 296px;
-      min-width: 296px;
+      width: 276px;
+      min-width: 276px;
       background: var(--bg-panel);
       border-right: 1px solid var(--line-subtle);
       display: flex;
@@ -486,12 +547,16 @@
       z-index: 20;
     }
 
+    #left-sidebar.collapsed {
+      display: none !important;
+    }
+
     .sidebar-top {
-      padding: 10px 12px;
+      padding: 9px 10px;
       border-bottom: 1px solid var(--line-subtle);
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
     }
 
     .search-box {
@@ -506,8 +571,8 @@
       border: 1px solid var(--line-subtle);
       border-radius: 7px;
       color: var(--text-hi);
-      font-size: 0.78rem;
-      padding: 6px 26px 6px 10px;
+      font-size: 0.76rem;
+      padding: 6px 26px 6px 9px;
       outline: none;
       user-select: text;
       transition: border-color 0.15s ease;
@@ -521,7 +586,7 @@
       position: absolute;
       right: 7px;
       font-family: var(--font-mono);
-      font-size: 0.65rem;
+      font-size: 0.64rem;
       color: var(--text-lo);
       border: 1px solid var(--line-subtle);
       border-radius: 4px;
@@ -541,8 +606,8 @@
       background: var(--bg-elev);
       color: var(--text-mid);
       font-family: var(--font-mono);
-      font-size: 0.67rem;
-      padding: 3px 7px;
+      font-size: 0.65rem;
+      padding: 3px 6px;
       border-radius: 999px;
       cursor: pointer;
       transition: all 0.14s ease;
@@ -559,13 +624,19 @@
       border-color: var(--amber-line);
     }
 
+    .cat-pill[data-cat="toys"].active {
+      background: var(--teal-soft);
+      color: #99f6e4;
+      border-color: var(--teal-line);
+    }
+
     .app-list-scroll {
       flex: 1;
       overflow-y: auto;
-      padding: 8px 10px 18px;
+      padding: 8px 9px 18px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 11px;
     }
 
     .cat-group {
@@ -576,12 +647,12 @@
 
     .cat-heading {
       font-family: var(--font-mono);
-      font-size: 0.68rem;
+      font-size: 0.66rem;
       font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.04em;
       color: var(--text-mid);
-      padding: 2px 4px;
+      padding: 2px 3px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -594,7 +665,7 @@
       background: var(--bg-elev);
       border: 1px solid var(--line-subtle);
       border-radius: 8px;
-      padding: 7px 8px;
+      padding: 6px 8px;
       cursor: pointer;
       text-align: left;
       transition: background 0.14s ease, border-color 0.14s ease;
@@ -607,17 +678,26 @@
     }
 
     .app-row.active {
-      background: linear-gradient(90deg, rgba(245, 158, 11, 0.15), rgba(20, 184, 166, 0.06));
+      background: linear-gradient(90deg, rgba(245, 158, 11, 0.16), rgba(20, 184, 166, 0.07));
       border-color: var(--amber-line);
+    }
+
+    .app-row.toy-row.active {
+      background: linear-gradient(90deg, rgba(20, 184, 166, 0.18), rgba(245, 158, 11, 0.06));
+      border-color: var(--teal-line);
     }
 
     .app-idx {
       font-family: var(--font-mono);
-      font-size: 0.67rem;
+      font-size: 0.66rem;
       color: var(--amber);
       font-weight: 600;
       padding-top: 1px;
       flex-shrink: 0;
+    }
+
+    .app-row.toy-row .app-idx {
+      color: #5eead4;
     }
 
     .app-meta {
@@ -626,16 +706,16 @@
     }
 
     .app-name {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 600;
       color: var(--text-hi);
-      line-height: 1.25;
-      margin-bottom: 2px;
+      line-height: 1.24;
+      margin-bottom: 1px;
     }
 
     .app-file-line {
       font-family: var(--font-mono);
-      font-size: 0.65rem;
+      font-size: 0.63rem;
       color: var(--text-lo);
       white-space: nowrap;
       overflow: hidden;
@@ -643,7 +723,7 @@
     }
 
     /* =========================================================================
-       CENTER STAGE & HARDWARE DEVICE BEZEL
+       CENTER STAGE & HARDWARE DEVICE BEZEL (ZERO-OCCLUSION SAFE HEADER BAND)
        ========================================================================= */
     #stage-panel {
       flex: 1;
@@ -657,40 +737,52 @@
     }
 
     .stage-hud-bar {
-      height: 36px;
-      min-height: 36px;
-      padding: 0 12px;
+      height: 38px;
+      min-height: 38px;
+      padding: 0 10px;
       border-bottom: 1px solid var(--line-subtle);
-      background: rgba(13, 19, 31, 0.72);
+      background: rgba(13, 19, 31, 0.84);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       font-family: var(--font-mono);
-      font-size: 0.7rem;
+      font-size: 0.69rem;
       color: var(--text-mid);
+      z-index: 22;
     }
 
     .hud-left, .hud-right {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       min-width: 0;
     }
 
-    .hud-active-file {
+    .hud-tour-pos {
       color: #fde68a;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.28);
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .hud-active-file {
+      color: var(--text-hi);
       font-weight: 600;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      max-width: 240px;
     }
 
     .hud-dim-tag {
       color: #5eead4;
       background: var(--teal-soft);
       border: 1px solid rgba(20, 184, 166, 0.28);
-      padding: 1px 6px;
+      padding: 2px 6px;
       border-radius: 4px;
       white-space: nowrap;
     }
@@ -706,6 +798,10 @@
       padding: 10px;
     }
 
+    #viewport-arena[data-preset="full"] {
+      padding: 0;
+    }
+
     #bezel-sizer {
       position: relative;
       overflow: hidden;
@@ -717,79 +813,108 @@
       transform-origin: top left;
       background: linear-gradient(160deg, #1b2436 0%, #0e1420 55%, #162033 100%);
       border: 2px solid rgba(148, 163, 184, 0.32);
-      border-radius: 38px;
-      padding: 14px 12px;
+      border-radius: 34px;
+      padding: 10px 11px 16px;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72), inset 0 1px 1px rgba(255, 255, 255, 0.14);
       display: flex;
       flex-direction: column;
     }
 
     #device-bezel[data-preset="landscape"] {
-      border-radius: 34px;
-      padding: 12px 14px;
+      border-radius: 30px;
+      padding: 10px 12px 14px;
     }
 
     #device-bezel[data-preset="ipad"] {
       border-radius: 26px;
-      padding: 16px 16px;
+      padding: 12px 14px 16px;
     }
 
     #device-bezel[data-preset="full"] {
-      border-radius: 8px;
+      border-radius: 0;
       padding: 0;
-      border-width: 1px;
-      border-color: var(--line-subtle);
+      border: 0;
       box-shadow: none;
       background: var(--bg-void);
     }
 
-    .bezel-island {
-      position: absolute;
-      top: 20px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 78px;
-      height: 18px;
-      border-radius: 999px;
-      background: #05070b;
-      border: 1px solid rgba(255, 255, 255, 0.07);
-      z-index: 6;
+    /* Dedicated 28px safe status band ABOVE .iframe-screen — zero occlusion of simulator topBar! */
+    .bezel-status-bar {
+      flex: 0 0 28px;
+      height: 28px;
+      min-height: 28px;
+      width: 100%;
+      background: #060910;
+      border-radius: 20px 20px 0 0;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 14px;
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 600;
+      color: #e2e8f0;
+      position: relative;
+      z-index: 4;
       pointer-events: none;
     }
 
-    #device-bezel[data-preset="landscape"] .bezel-island {
-      top: 50%;
-      left: 20px;
-      transform: translateY(-50%);
-      width: 18px;
-      height: 78px;
+    #device-bezel[data-preset="ipad"] .bezel-status-bar {
+      border-radius: 14px 14px 0 0;
     }
 
-    #device-bezel[data-preset="ipad"] .bezel-island,
-    #device-bezel[data-preset="full"] .bezel-island {
-      display: none;
+    #device-bezel[data-preset="full"] .bezel-status-bar {
+      display: none !important;
+    }
+
+    .bezel-status-time {
+      letter-spacing: 0.01em;
+      min-width: 44px;
+      text-align: left;
+    }
+
+    .bezel-island {
+      width: 76px;
+      height: 16px;
+      border-radius: 999px;
+      background: #010204;
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.9);
+      flex-shrink: 0;
+      pointer-events: none;
+    }
+
+    #device-bezel[data-preset="ipad"] .bezel-island {
+      width: 8px;
+      height: 8px;
+    }
+
+    .bezel-status-icons {
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 5px;
+      min-width: 44px;
+      color: #cbd5e1;
     }
 
     .iframe-screen {
       position: relative;
       width: 100%;
-      height: 100%;
+      flex: 1 1 auto;
+      min-height: 0;
       background: #05080f;
-      border-radius: 26px;
+      border-radius: 0 0 20px 20px;
       overflow: hidden;
-      flex: 1;
-    }
-
-    #device-bezel[data-preset="landscape"] .iframe-screen {
-      border-radius: 22px;
     }
 
     #device-bezel[data-preset="ipad"] .iframe-screen {
-      border-radius: 14px;
+      border-radius: 0 0 14px 14px;
     }
 
     #device-bezel[data-preset="full"] .iframe-screen {
-      border-radius: 7px;
+      border-radius: 0;
     }
 
     #sim-stage-frame {
@@ -802,10 +927,10 @@
 
     .bezel-home-pill {
       position: absolute;
-      bottom: 20px;
+      bottom: 6px;
       left: 50%;
       transform: translateX(-50%);
-      width: 108px;
+      width: 104px;
       height: 4px;
       border-radius: 999px;
       background: rgba(241, 245, 249, 0.34);
@@ -877,20 +1002,141 @@
       cursor: pointer;
     }
 
-    .secondary-cta {
-      display: inline-flex;
+    /* =========================================================================
+       5-PILLAR SCOPE & OVERVIEW MODAL (POPULATED AFTER DECRYPTION)
+       ========================================================================= */
+    #scope-overview-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 95;
+      background: rgba(5, 8, 14, 0.80);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      display: flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      padding: 7px 11px;
-      border-radius: 8px;
-      background: var(--bg-elev);
-      color: var(--text-hi);
+      padding: 16px;
+    }
+
+    #scope-overview-backdrop[hidden] {
+      display: none !important;
+    }
+
+    .scope-dialog {
+      width: min(1080px, 100%);
+      max-height: min(88vh, 820px);
+      background: var(--bg-panel);
       border: 1px solid var(--line-strong);
+      border-radius: 16px;
+      box-shadow: 0 28px 72px rgba(0, 0, 0, 0.82);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .scope-head {
+      padding: 13px 18px;
+      background: var(--bg-elev);
+      border-bottom: 1px solid var(--line-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .scope-head h2 {
+      font-size: 1rem;
+      font-weight: 650;
+      color: var(--text-hi);
+      letter-spacing: -0.01em;
+    }
+
+    .scope-head-sub {
       font-family: var(--font-mono);
-      font-size: 0.72rem;
-      text-decoration: none;
+      font-size: 0.7rem;
+      color: #5eead4;
+      margin-top: 2px;
+    }
+
+    .scope-body {
+      padding: 15px 18px 18px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 11px;
+    }
+
+    .pillar-card {
+      background: var(--bg-elev);
+      border: 1px solid var(--line-subtle);
+      border-radius: 11px;
+      padding: 12px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .pillar-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      font-weight: 600;
+      color: var(--amber);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .pillar-title {
+      font-size: 0.84rem;
+      font-weight: 650;
+      color: var(--text-hi);
+      line-height: 1.3;
+    }
+
+    .pillar-desc {
+      font-size: 0.74rem;
+      color: var(--text-mid);
+      line-height: 1.45;
+      flex: 1;
+    }
+
+    .pillar-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding-top: 4px;
+    }
+
+    .pillar-jump-btn {
+      appearance: none;
+      border: 1px solid var(--line-strong);
+      background: var(--bg-void);
+      color: #fde68a;
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      padding: 4px 8px;
+      border-radius: 6px;
       cursor: pointer;
+    }
+
+    .pillar-jump-btn:hover {
+      border-color: var(--amber);
+      background: var(--amber-soft);
+    }
+
+    .pillar-jump-btn.toy-link {
+      color: #99f6e4;
+      border-color: var(--teal-line);
+    }
+
+    .pillar-jump-btn.toy-link:hover {
+      background: var(--teal-soft);
     }
 
     /* =========================================================================
@@ -906,7 +1152,7 @@
       overflow-y: auto;
       padding: 12px;
       gap: 12px;
-      z-index: 20;
+      z-index: 25;
     }
 
     #right-inspector.collapsed {
@@ -992,7 +1238,7 @@
       display: none;
     }
 
-    @media (max-width: 1260px) and (min-width: 901px) {
+    @media (max-width: 1380px) and (min-width: 901px) {
       #left-sidebar {
         width: 248px;
         min-width: 248px;
@@ -1018,7 +1264,7 @@
       #left-sidebar,
       #right-inspector,
       .stage-hud-bar,
-      .bezel-island,
+      .bezel-status-bar,
       .bezel-home-pill {
         display: none !important;
       }
@@ -1222,7 +1468,7 @@
 
       .mob-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        grid-template-columns: repeat(auto-fill, minmax(154px, 1fr));
         gap: 8px;
       }
 
@@ -1337,8 +1583,9 @@
        ======================================================================= -->
   <header id="desktop-header">
     <div class="brand-cluster">
+      <button type="button" class="tool-btn active-toggle" id="btn-toggle-sidebar" title="Toggle Directory">☰ Apps</button>
       <div class="brand-glyph" aria-hidden="true">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <rect x="5" y="2" width="14" height="20" rx="3"></rect>
           <line x1="12" y1="18" x2="12.01" y2="18"></line>
         </svg>
@@ -1350,14 +1597,15 @@
     </div>
 
     <nav class="viewport-switcher" aria-label="Device Viewport Presets">
-      <button type="button" class="vp-btn active" id="btn-vp-iphone" data-preset="iphone" title="iPhone Portrait (390×844)">📱 iPhone 390×844</button>
-      <button type="button" class="vp-btn" id="btn-vp-compact" data-preset="compact" title="Compact Portrait (360×780)">📱 Compact 360×780</button>
-      <button type="button" class="vp-btn" id="btn-vp-landscape" data-preset="landscape" title="Mobile Landscape (844×390)">📱 Landscape 844×390</button>
-      <button type="button" class="vp-btn" id="btn-vp-ipad" data-preset="ipad" title="iPad Portrait (768×1024)">📟 iPad 768×1024</button>
-      <button type="button" class="vp-btn" id="btn-vp-full" data-preset="full" title="Full-Bleed Desktop Stage">🖥 Full Bleed</button>
+      <button type="button" class="vp-btn" id="btn-vp-iphone" data-preset="iphone" title="iPhone Portrait (390×844)">[ 📱 iPhone 390×844 ]</button>
+      <button type="button" class="vp-btn" id="btn-vp-compact" data-preset="compact" title="Compact Portrait (360×780)">[ 📱 Compact 360×780 ]</button>
+      <button type="button" class="vp-btn" id="btn-vp-landscape" data-preset="landscape" title="Mobile Landscape (844×390)">[ 📲 Landscape 844×390 ]</button>
+      <button type="button" class="vp-btn" id="btn-vp-ipad" data-preset="ipad" title="iPad Portrait (768×1024)">[ 💻 iPad 768×1024 ]</button>
+      <button type="button" class="vp-btn active" id="btn-vp-full" data-preset="full" title="Full-Bleed Desktop Stage">[ 🖥 Full Bleed ]</button>
     </nav>
 
     <div class="header-actions">
+      <button type="button" class="scope-btn" id="btn-scope-overview" aria-haspopup="dialog" aria-controls="scope-overview-backdrop">[ 🧭 Scope &amp; Overview ]</button>
       <div id="gpu-status-pill" class="gpu-badge" title="Active WebGL2 Context Guard">
         <span class="status-dot"></span>
         <span id="gpu-status-text">GPU: 0/1</span>
@@ -1387,21 +1635,33 @@
     <section id="stage-panel" aria-label="Active Stage">
       <div class="stage-hud-bar">
         <div class="hud-left">
-          <button type="button" class="tool-btn" id="btn-prev-app" title="Previous Module ([)">◀</button>
-          <button type="button" class="tool-btn" id="btn-next-app" title="Next Module (])">▶</button>
+          <button type="button" class="tool-btn tour-btn" id="btn-prev-app" title="Previous Module ([)">[ ◀ Prev ]</button>
+          <span class="hud-tour-pos" id="hud-tour-pos">—</span>
+          <button type="button" class="tool-btn tour-btn" id="btn-next-app" title="Next Module (])">[ Next ▶ ]</button>
           <span id="hud-active-file" class="hud-active-file">—</span>
-          <span id="hud-dim-tag" class="hud-dim-tag">390 × 844 CSS px</span>
+          <span id="hud-dim-tag" class="hud-dim-tag">Full-Bleed Stage</span>
         </div>
         <div class="hud-right">
+          <select id="quick-toy-select" class="hud-select toy-jump-select" aria-label="Quick-Jump Subsystems">
+            <option value="">⚡ Jump: Subsystems…</option>
+          </select>
           <button type="button" class="tool-btn" id="btn-reload-app" title="Flush about:blank &amp; Decrypt Again">↺ Reload</button>
           <button type="button" class="tool-btn" id="btn-popout-blob" title="Open Decrypted Blob in New Tab">↗ Pop Out</button>
         </div>
       </div>
 
-      <div id="viewport-arena">
+      <div id="viewport-arena" data-preset="full">
         <div id="bezel-sizer">
-          <div id="device-bezel" data-preset="iphone">
-            <div class="bezel-island" aria-hidden="true"></div>
+          <div id="device-bezel" data-preset="full">
+            <div class="bezel-status-bar" aria-hidden="true">
+              <span class="bezel-status-time">9:41</span>
+              <div class="bezel-island"></div>
+              <span class="bezel-status-icons">
+                <svg width="13" height="10" viewBox="0 0 16 12" fill="currentColor"><rect x="1" y="8" width="2.2" height="3" rx="0.6"/><rect x="4.6" y="6" width="2.2" height="5" rx="0.6"/><rect x="8.2" y="3.5" width="2.2" height="7.5" rx="0.6"/><rect x="11.8" y="1" width="2.2" height="10" rx="0.6"/></svg>
+                <svg width="12" height="10" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1.5 4.2a10.5 10.5 0 0 1 13 0"/><path d="M4.2 7a6.5 6.5 0 0 1 7.6 0"/><circle cx="8" cy="10" r="1" fill="currentColor" stroke="none"/></svg>
+                <svg width="17" height="10" viewBox="0 0 22 12" fill="none"><rect x="0.8" y="1.2" width="18" height="9.6" rx="2.4" stroke="currentColor" stroke-width="1.3"/><rect x="2.5" y="2.9" width="14.2" height="6.2" rx="1.2" fill="#34d399"/><path d="M20 4.2v3.6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+              </span>
+            </div>
             <div class="iframe-screen">
               <iframe id="sim-stage-frame" title="Active Module Stage" src="about:blank" allow="fullscreen"></iframe>
 
@@ -1418,7 +1678,7 @@
       </div>
     </section>
 
-    <aside id="right-inspector" aria-label="Active Module Inspector">
+    <aside id="right-inspector" class="collapsed" aria-label="Active Module Inspector">
       <div class="insp-card">
         <div class="insp-label" id="insp-cat-tag"></div>
         <div class="insp-app-title" id="insp-app-title"></div>
@@ -1435,6 +1695,27 @@
   </main>
 
   <!-- =======================================================================
+       5-PILLAR SCOPE & OVERVIEW MODAL (POPULATED DYNAMICALLY AFTER UNLOCK)
+       ======================================================================= -->
+  <div id="scope-overview-backdrop" role="dialog" aria-modal="true" aria-labelledby="scope-modal-heading" hidden>
+    <div class="scope-dialog">
+      <div class="scope-head">
+        <div>
+          <h2 id="scope-modal-heading"></h2>
+          <div class="scope-head-sub" id="scope-modal-sub"></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <button type="button" class="tool-btn tour-btn" id="btn-scope-start-tour">▶ Start Tour</button>
+          <button type="button" class="tool-btn" id="btn-scope-close">✕ Dismiss (ESC)</button>
+        </div>
+      </div>
+      <div class="scope-body">
+        <div class="pillars-grid" id="pillars-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
        MOBILE FLOATING PILL, SLIDE-UP APP DRAWER & BOTTOM TABS (<= 900px)
        ======================================================================= -->
   <button type="button" id="btn-mobile-switch-pill" aria-expanded="false" aria-controls="mobile-app-drawer">
@@ -1447,6 +1728,7 @@
       <div class="drawer-title-row">
         <span class="drawer-title" id="mob-drawer-heading">Modules</span>
         <div class="drawer-actions">
+          <button type="button" class="tool-btn tour-btn" id="btn-mobile-scope" title="Scope &amp; Overview">🧭 Scope</button>
           <span class="gpu-badge" id="mob-gpu-pill"><span class="status-dot"></span>0/1 GPU</span>
           <button type="button" class="tool-btn lock-btn" id="btn-mobile-vault-lock" title="Lock Session">🔒 Lock</button>
           <button type="button" class="tool-btn" id="btn-mobile-immersive" title="Toggle Immersive Screen">⛶ Full</button>
@@ -1472,13 +1754,16 @@
       const NONCE_LEN = 12;
       const HEADER_LEN = 4 + SALT_LEN + NONCE_LEN;
 
+      // Exact padding + dedicated 28px safe status-bar height so .iframe-screen inner box matches W×H
       const VIEWPORT_PRESETS = {
-        iphone:    { w: 390,  h: 844,  padW: 24, padH: 28, label: "390 × 844 CSS px · iPhone" },
-        compact:   { w: 360,  h: 780,  padW: 24, padH: 28, label: "360 × 780 CSS px · Compact" },
-        landscape: { w: 844,  h: 390,  padW: 28, padH: 24, label: "844 × 390 CSS px · Landscape" },
-        ipad:      { w: 768,  h: 1024, padW: 32, padH: 32, label: "768 × 1024 CSS px · iPad" },
-        full:      { w: 0,    h: 0,    padW: 0,  padH: 0,  label: "Full-Bleed Stage" }
+        iphone:    { w: 390,  h: 844,  padW: 26, padH: 30, statusH: 28, label: "390 × 844 CSS px · iPhone" },
+        compact:   { w: 360,  h: 780,  padW: 26, padH: 30, statusH: 28, label: "360 × 780 CSS px · Compact" },
+        landscape: { w: 844,  h: 390,  padW: 28, padH: 28, statusH: 28, label: "844 × 390 CSS px · Landscape" },
+        ipad:      { w: 768,  h: 1024, padW: 32, padH: 32, statusH: 28, label: "768 × 1024 CSS px · iPad" },
+        full:      { w: 0,    h: 0,    padW: 0,  padH: 0,  statusH: 0,  label: "Full-Bleed Stage" }
       };
+
+      const defaultDesktopPreset = window.innerWidth > 900 ? "full" : "iphone";
 
       // Session-only cryptographic material (strictly RAM closure; cleared on Lock)
       let vaultKey = null;
@@ -1486,22 +1771,28 @@
       let MANIFEST = null;
       let CATEGORIES = [];
       let APPS = [];
+      let TOYS = [];
+      let SCOPE = null;
       let GESTURES = [];
+      let WORKBENCH_APP_ID = "";
 
       const state = {
         locked: true,
         failedAttempts: 0,
         cooldownUntil: 0,
         activeAppId: "",
+        activeToyIndex: null,
+        workbenchReadyInFrame: false,
         activeBlobUrl: null,
         popoutUrls: [],
-        preset: "iphone",
+        preset: defaultDesktopPreset,
         scaleFit: true,
         desktopCat: "all",
         desktopQuery: "",
         mobileCat: "all",
         mobileQuery: "",
         drawerOpen: false,
+        scopeOpen: false,
         parked: false,
         switchToken: 0
       };
@@ -1528,18 +1819,30 @@
       const gpuStatusText = document.getElementById("gpu-status-text");
       const mobGpuPill = document.getElementById("mob-gpu-pill");
       const scaleReadout = document.getElementById("scale-readout");
+      const hudTourPos = document.getElementById("hud-tour-pos");
       const hudActiveFile = document.getElementById("hud-active-file");
       const hudDimTag = document.getElementById("hud-dim-tag");
+      const quickToySelect = document.getElementById("quick-toy-select");
 
+      const leftSidebar = document.getElementById("left-sidebar");
+      const btnToggleSidebar = document.getElementById("btn-toggle-sidebar");
       const desktopCatPills = document.getElementById("desktop-cat-pills");
       const desktopAppList = document.getElementById("desktop-app-list");
       const inputDesktopSearch = document.getElementById("input-desktop-search");
       const rightInspector = document.getElementById("right-inspector");
+      const btnToggleInspector = document.getElementById("btn-toggle-inspector");
       const inspCatTag = document.getElementById("insp-cat-tag");
       const inspAppTitle = document.getElementById("insp-app-title");
       const inspAppDesc = document.getElementById("insp-app-desc");
       const inspTouchTip = document.getElementById("insp-touch-tip");
       const inspGestureList = document.getElementById("insp-gesture-list");
+
+      const scopeBackdrop = document.getElementById("scope-overview-backdrop");
+      const btnScopeOverview = document.getElementById("btn-scope-overview");
+      const scopeModalHeading = document.getElementById("scope-modal-heading");
+      const scopeModalSub = document.getElementById("scope-modal-sub");
+      const btnScopeStartTour = document.getElementById("btn-scope-start-tour");
+      const pillarsGrid = document.getElementById("pillars-grid");
 
       const btnMobileSwitchPill = document.getElementById("btn-mobile-switch-pill");
       const mobileAppDrawer = document.getElementById("mobile-app-drawer");
@@ -1664,6 +1967,7 @@
       }
 
       function resetStageFrame() {
+        state.workbenchReadyInFrame = false;
         const fresh = document.createElement("iframe");
         fresh.id = "sim-stage-frame";
         fresh.title = "Active Module Stage";
@@ -1674,6 +1978,7 @@
       }
 
       function unloadToAboutBlank(token) {
+        state.workbenchReadyInFrame = false;
         return new Promise((resolve) => {
           tryReleaseChildWebGLContexts();
           if (state.activeBlobUrl) {
@@ -1683,6 +1988,12 @@
           resetStageFrame();
           setTimeout(resolve, 24);
         }).then(() => token === state.switchToken && !state.locked);
+      }
+
+      function setScopeModalOpen(open) {
+        state.scopeOpen = Boolean(open) && !state.locked;
+        scopeBackdrop.hidden = !state.scopeOpen;
+        btnScopeOverview.classList.toggle("active", state.scopeOpen);
       }
 
       function setGpuBadgeState(mode, label) {
@@ -1696,10 +2007,10 @@
         } else if (mode === "parked") {
           gpuStatusPill.classList.add("parked");
           mobGpuPill.classList.add("parked");
-          gpuStatusText.textContent = label || "GPU: 0/1 Parked";
+          gpuStatusText.textContent = label || "GPU: 0/1";
           mobGpuPill.innerHTML = '<span class="status-dot"></span>0/1 GPU';
         } else {
-          gpuStatusText.textContent = label || "GPU: 1/1 Context";
+          gpuStatusText.textContent = label || "GPU: 1/1";
           mobGpuPill.innerHTML = '<span class="status-dot"></span>1/1 GPU';
         }
       }
@@ -1708,21 +2019,77 @@
         return APPS.find((a) => a.id === state.activeAppId) || APPS[0] || null;
       }
 
+      function getActiveToyObj() {
+        if (state.activeToyIndex === null || state.activeToyIndex < 0 || state.activeToyIndex >= TOYS.length) {
+          return null;
+        }
+        return TOYS[state.activeToyIndex];
+      }
+
       function syncHash() {
         if (state.locked || !state.activeAppId) return;
         try {
-          const nextHash = "#app=" + encodeURIComponent(state.activeAppId) + "&vp=" + encodeURIComponent(state.preset);
-          window.history.replaceState(null, "", nextHash);
+          let nextHash = "#app=" + encodeURIComponent(state.activeAppId) + "&vp=" + encodeURIComponent(state.preset);
+          const toyObj = getActiveToyObj();
+          if (WORKBENCH_APP_ID && state.activeAppId === WORKBENCH_APP_ID && toyObj) {
+            nextHash += "&toy=" + encodeURIComponent(toyObj.num);
+          }
+          window.history.replaceState(null, "", window.location.pathname + window.location.search + nextHash);
         } catch (_) {}
+      }
+
+      function dispatchToySelectionToFrame(toyObj) {
+        if (!toyObj) return;
+        try {
+          if (simFrame.contentWindow) {
+            simFrame.contentWindow.postMessage({
+              type: "SELECT_TOY",
+              toyIndex: toyObj.idx0,
+              toyNumber: toyObj.num,
+              toyId: toyObj.toyId
+            }, "*");
+          }
+        } catch (_) {}
+
+        const tryDomSelect = (attempt) => {
+          try {
+            const childDoc = simFrame.contentDocument;
+            if (!childDoc) return;
+            const navBtn = childDoc.querySelector('.toy-nav-item[data-id="' + toyObj.toyId + '"]');
+            if (navBtn) {
+              if (!navBtn.classList.contains("active")) {
+                navBtn.click();
+              }
+              return;
+            }
+          } catch (_) {
+            return;
+          }
+          if (attempt < 14) {
+            setTimeout(() => tryDomSelect(attempt + 1), 90);
+          }
+        };
+        setTimeout(() => tryDomSelect(0), 40);
       }
 
       function updateMetadataUI() {
         const app = getActiveApp();
         if (!app) return;
+        const toyObj = getActiveToyObj();
         const catObj = CATEGORIES.find((c) => c.id === app.cat) || CATEGORIES[0] || { icon: "", short: "" };
-        hudActiveFile.textContent = "#" + app.idx + " · " + app.title;
-        inspCatTag.textContent = catObj.icon + " " + catObj.short + " · #" + app.idx + " / " + APPS.length + " (" + app.size + ")";
-        inspAppTitle.textContent = app.title;
+
+        hudTourPos.textContent = "#" + app.idx + " / " + APPS.length;
+        if (WORKBENCH_APP_ID && app.id === WORKBENCH_APP_ID && toyObj) {
+          hudActiveFile.textContent = "#" + app.idx + " · #" + toyObj.num + " " + toyObj.title;
+          quickToySelect.value = String(toyObj.idx0);
+          inspCatTag.textContent = "⚡ #" + toyObj.num + " / " + TOYS.length + " (" + app.size + ")";
+          inspAppTitle.textContent = "#" + toyObj.num + " — " + toyObj.title;
+        } else {
+          hudActiveFile.textContent = "#" + app.idx + " · " + app.title;
+          quickToySelect.value = "";
+          inspCatTag.textContent = catObj.icon + " " + catObj.short + " · #" + app.idx + " / " + APPS.length + " (" + app.size + ")";
+          inspAppTitle.textContent = app.title;
+        }
         inspAppDesc.textContent = app.desc;
         inspTouchTip.textContent = "Touch QA: " + app.touchTip;
       }
@@ -1730,6 +2097,7 @@
       function updateViewportGeometry() {
         if (state.locked) return;
         const isMobile = window.innerWidth <= 900;
+        viewportArena.setAttribute("data-preset", state.preset);
         deviceBezel.setAttribute("data-preset", state.preset);
 
         document.querySelectorAll(".vp-btn").forEach((btn) => {
@@ -1745,16 +2113,13 @@
           return;
         }
 
-        const spec = VIEWPORT_PRESETS[state.preset] || VIEWPORT_PRESETS.iphone;
+        const spec = VIEWPORT_PRESETS[state.preset] || VIEWPORT_PRESETS.full;
         hudDimTag.textContent = spec.label;
 
         const arenaRect = viewportArena.getBoundingClientRect();
-        const availW = Math.max(200, arenaRect.width - 20);
-        const availH = Math.max(200, arenaRect.height - 20);
-
         if (state.preset === "full") {
-          const fullW = Math.floor(availW);
-          const fullH = Math.floor(availH);
+          const fullW = Math.max(200, Math.floor(arenaRect.width));
+          const fullH = Math.max(200, Math.floor(arenaRect.height));
           bezelSizer.style.width = fullW + "px";
           bezelSizer.style.height = fullH + "px";
           deviceBezel.style.width = fullW + "px";
@@ -1764,8 +2129,11 @@
           return;
         }
 
+        const availW = Math.max(200, arenaRect.width - 20);
+        const availH = Math.max(200, arenaRect.height - 20);
         const outerW = spec.w + spec.padW;
-        const outerH = spec.h + spec.padH;
+        const outerH = spec.h + spec.padH + spec.statusH;
+
         let scale = 1;
         if (state.scaleFit) {
           scale = Math.min(1, availW / outerW, availH / outerH);
@@ -1791,11 +2159,86 @@
         return (
           app.title.toLowerCase().indexOf(needle) !== -1 ||
           app.id.toLowerCase().indexOf(needle) !== -1 ||
-          app.desc.toLowerCase().indexOf(needle) !== -1
+          app.desc.toLowerCase().indexOf(needle) !== -1 ||
+          ("#" + app.idx).indexOf(needle) !== -1
         );
       }
 
+      function matchesToyQuery(toy, q) {
+        if (!q) return true;
+        const needle = q.toLowerCase();
+        return (
+          toy.title.toLowerCase().indexOf(needle) !== -1 ||
+          toy.toyId.toLowerCase().indexOf(needle) !== -1 ||
+          ("#" + toy.num).indexOf(needle) !== -1
+        );
+      }
+
+      function buildScopeModalDOM() {
+        pillarsGrid.innerHTML = "";
+        if (!SCOPE) return;
+        scopeModalHeading.textContent = SCOPE.heading || "";
+        scopeModalSub.textContent = SCOPE.sub || "";
+        btnScopeStartTour.textContent = SCOPE.startTourLabel || "▶ Start Tour";
+        const list = Array.isArray(SCOPE.pillars) ? SCOPE.pillars : [];
+        list.forEach((p) => {
+          const card = document.createElement("article");
+          card.className = "pillar-card";
+
+          const kick = document.createElement("div");
+          kick.className = "pillar-kicker";
+          kick.textContent = p.kicker || "";
+
+          const ttl = document.createElement("h3");
+          ttl.className = "pillar-title";
+          ttl.textContent = p.title || "";
+
+          const desc = document.createElement("p");
+          desc.className = "pillar-desc";
+          desc.textContent = p.desc || "";
+
+          const linksRow = document.createElement("div");
+          linksRow.className = "pillar-links";
+          (Array.isArray(p.links) ? p.links : []).forEach((lnk) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "pillar-jump-btn" + (lnk.toy !== undefined ? " toy-link" : "");
+            btn.textContent = lnk.label || "";
+            btn.addEventListener("click", () => {
+              setScopeModalOpen(false);
+              if (lnk.toy !== undefined) {
+                selectWorkbenchToy(Number(lnk.toy), true);
+              } else if (lnk.app) {
+                selectApp(lnk.app, true);
+              }
+            });
+            linksRow.appendChild(btn);
+          });
+
+          card.appendChild(kick);
+          card.appendChild(ttl);
+          card.appendChild(desc);
+          card.appendChild(linksRow);
+          pillarsGrid.appendChild(card);
+        });
+      }
+
       function buildCategoryControls() {
+        // Quick-Jump <select>
+        quickToySelect.innerHTML = "";
+        const placeholderOpt = document.createElement("option");
+        placeholderOpt.value = "";
+        placeholderOpt.textContent = TOYS.length > 0
+          ? ("⚡ Jump: " + TOYS.length + " Physics Toys (#01–#" + TOYS.length + ")…")
+          : "⚡ Jump: Subsystems…";
+        quickToySelect.appendChild(placeholderOpt);
+        TOYS.forEach((t) => {
+          const opt = document.createElement("option");
+          opt.value = String(t.idx0);
+          opt.textContent = "Toy #" + t.num + " — " + t.title;
+          quickToySelect.appendChild(opt);
+        });
+
         desktopCatPills.innerHTML = "";
         const allPill = document.createElement("button");
         allPill.type = "button";
@@ -1814,6 +2257,15 @@
           desktopCatPills.appendChild(pill);
         });
 
+        if (TOYS.length > 0) {
+          const toyPill = document.createElement("button");
+          toyPill.type = "button";
+          toyPill.className = "cat-pill" + (state.desktopCat === "toys" ? " active" : "");
+          toyPill.setAttribute("data-cat", "toys");
+          toyPill.textContent = "⚡ " + TOYS.length;
+          desktopCatPills.appendChild(toyPill);
+        }
+
         desktopCatPills.querySelectorAll(".cat-pill").forEach((pill) => {
           pill.addEventListener("click", () => {
             state.desktopCat = pill.getAttribute("data-cat") || "all";
@@ -1825,7 +2277,15 @@
         });
 
         mobileBottomTabs.innerHTML = "";
-        CATEGORIES.forEach((cat, i) => {
+        const mobTabsSpec = [
+          CATEGORIES[0],
+          CATEGORIES[1],
+          CATEGORIES[2],
+          TOYS.length > 0 ? { id: "toys", icon: "⚡", tabLabel: TOYS.length + " Toys" } : null,
+          CATEGORIES[3]
+        ].filter(Boolean);
+
+        mobTabsSpec.forEach((cat, i) => {
           const btn = document.createElement("button");
           btn.type = "button";
           btn.className = "mob-tab-btn" + (i === 0 ? " active" : "");
@@ -1835,18 +2295,11 @@
           iconSpan.textContent = cat.icon;
           const txtSpan = document.createElement("span");
           txtSpan.className = "mob-tab-txt";
-          txtSpan.textContent = cat.tabLabel || cat.short;
+          txtSpan.textContent = cat.tabLabel || cat.short || cat.id;
           btn.appendChild(iconSpan);
           btn.appendChild(txtSpan);
           mobileBottomTabs.appendChild(btn);
         });
-
-        const tipsBtn = document.createElement("button");
-        tipsBtn.type = "button";
-        tipsBtn.className = "mob-tab-btn";
-        tipsBtn.setAttribute("data-mob-cat", "tips");
-        tipsBtn.innerHTML = '<span class="mob-tab-icon">👆</span><span class="mob-tab-txt">Gestures</span>';
-        mobileBottomTabs.appendChild(tipsBtn);
 
         mobileBottomTabs.querySelectorAll(".mob-tab-btn").forEach((tabBtn) => {
           tabBtn.addEventListener("click", () => {
@@ -1878,100 +2331,162 @@
           li.appendChild(t);
           inspGestureList.appendChild(li);
         });
+
+        buildScopeModalDOM();
+      }
+
+      function appendToysGroupDesktop(q) {
+        if (!TOYS.length) return;
+        const matchedToys = TOYS.filter((t) => matchesToyQuery(t, q));
+        if (matchedToys.length === 0) return;
+
+        const groupEl = document.createElement("div");
+        groupEl.className = "cat-group";
+
+        const headEl = document.createElement("div");
+        headEl.className = "cat-heading";
+        headEl.textContent = "⚡ Physics Workbench Toys (" + matchedToys.length + ")";
+        groupEl.appendChild(headEl);
+
+        matchedToys.forEach((toy) => {
+          const isToyActive = WORKBENCH_APP_ID && state.activeAppId === WORKBENCH_APP_ID && state.activeToyIndex === toy.idx0;
+          const row = document.createElement("div");
+          row.className = "app-row toy-row" + (isToyActive ? " active" : "");
+          row.setAttribute("role", "button");
+          row.setAttribute("tabindex", "0");
+
+          const idxEl = document.createElement("span");
+          idxEl.className = "app-idx";
+          idxEl.textContent = "#" + toy.num;
+
+          const metaEl = document.createElement("div");
+          metaEl.className = "app-meta";
+          const nameEl = document.createElement("div");
+          nameEl.className = "app-name";
+          nameEl.textContent = toy.title;
+          const subEl = document.createElement("div");
+          subEl.className = "app-file-line";
+          subEl.textContent = toy.toyId;
+          metaEl.appendChild(nameEl);
+          metaEl.appendChild(subEl);
+
+          row.appendChild(idxEl);
+          row.appendChild(metaEl);
+
+          row.addEventListener("click", () => selectWorkbenchToy(toy.idx0, false));
+          row.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              selectWorkbenchToy(toy.idx0, false);
+            }
+          });
+          groupEl.appendChild(row);
+        });
+
+        desktopAppList.appendChild(groupEl);
       }
 
       function renderDesktopList() {
         desktopAppList.innerHTML = "";
-        CATEGORIES.forEach((cat) => {
-          if (state.desktopCat !== "all" && state.desktopCat !== cat.id) return;
-          const items = APPS.filter((a) => a.cat === cat.id && matchesQuery(a, state.desktopQuery));
-          if (items.length === 0) return;
+        if (state.desktopCat !== "toys") {
+          CATEGORIES.forEach((cat) => {
+            if (state.desktopCat !== "all" && state.desktopCat !== cat.id) return;
+            const items = APPS.filter((a) => a.cat === cat.id && matchesQuery(a, state.desktopQuery));
+            if (items.length === 0) return;
 
-          const groupEl = document.createElement("div");
-          groupEl.className = "cat-group";
+            const groupEl = document.createElement("div");
+            groupEl.className = "cat-group";
 
-          const headEl = document.createElement("div");
-          headEl.className = "cat-heading";
-          headEl.textContent = cat.label;
-          groupEl.appendChild(headEl);
+            const headEl = document.createElement("div");
+            headEl.className = "cat-heading";
+            headEl.textContent = cat.label;
+            groupEl.appendChild(headEl);
 
-          items.forEach((app) => {
-            const row = document.createElement("div");
-            row.className = "app-row" + (app.id === state.activeAppId ? " active" : "");
-            row.setAttribute("role", "button");
-            row.setAttribute("tabindex", "0");
-            row.id = "desk-app-" + app.id;
-            row.setAttribute("data-app-id", app.id);
+            items.forEach((app) => {
+              const row = document.createElement("div");
+              row.className = "app-row" + (app.id === state.activeAppId && state.activeToyIndex === null ? " active" : "");
+              row.setAttribute("role", "button");
+              row.setAttribute("tabindex", "0");
+              row.id = "desk-app-" + app.id;
+              row.setAttribute("data-app-id", app.id);
 
-            const idxEl = document.createElement("span");
-            idxEl.className = "app-idx";
-            idxEl.textContent = "#" + app.idx;
+              const idxEl = document.createElement("span");
+              idxEl.className = "app-idx";
+              idxEl.textContent = "#" + app.idx;
 
-            const metaEl = document.createElement("div");
-            metaEl.className = "app-meta";
-            const nameEl = document.createElement("div");
-            nameEl.className = "app-name";
-            nameEl.textContent = app.title;
-            const subEl = document.createElement("div");
-            subEl.className = "app-file-line";
-            subEl.textContent = app.id + " · " + app.size;
-            metaEl.appendChild(nameEl);
-            metaEl.appendChild(subEl);
+              const metaEl = document.createElement("div");
+              metaEl.className = "app-meta";
+              const nameEl = document.createElement("div");
+              nameEl.className = "app-name";
+              nameEl.textContent = app.title;
+              const subEl = document.createElement("div");
+              subEl.className = "app-file-line";
+              subEl.textContent = app.id + " · " + app.size;
+              metaEl.appendChild(nameEl);
+              metaEl.appendChild(subEl);
 
-            row.appendChild(idxEl);
-            row.appendChild(metaEl);
+              row.appendChild(idxEl);
+              row.appendChild(metaEl);
 
-            row.addEventListener("click", () => selectApp(app.id, false));
-            row.addEventListener("keydown", (e) => {
-              if (e.key === "Enter" || e.key === " ") {
-                e.preventDefault();
-                selectApp(app.id, false);
-              }
+              row.addEventListener("click", () => selectApp(app.id, false));
+              row.addEventListener("keydown", (e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  selectApp(app.id, false);
+                }
+              });
+              groupEl.appendChild(row);
             });
-            groupEl.appendChild(row);
-          });
 
-          desktopAppList.appendChild(groupEl);
-        });
+            desktopAppList.appendChild(groupEl);
+          });
+        }
+
+        if (state.desktopCat === "toys" || state.desktopCat === "all" || state.desktopQuery.length > 0) {
+          appendToysGroupDesktop(state.desktopQuery);
+        }
       }
 
       function renderMobileDrawer() {
         mobileDrawerContent.innerHTML = "";
-        if (state.mobileCat === "tips") {
-          mobDrawerHeading.textContent = "Multi-Touch Gestures";
-          const app = getActiveApp();
-          const tipsWrap = document.createElement("div");
-          tipsWrap.className = "insp-card";
-          if (app) {
-            const lbl = document.createElement("div");
-            lbl.className = "insp-label";
-            lbl.textContent = "Active Module #" + app.idx + " · " + app.size;
-            const ttl = document.createElement("div");
-            ttl.className = "insp-app-title";
-            ttl.textContent = app.title;
-            const tip = document.createElement("div");
-            tip.className = "insp-tip-box";
-            tip.textContent = app.touchTip;
-            tipsWrap.appendChild(lbl);
-            tipsWrap.appendChild(ttl);
-            tipsWrap.appendChild(tip);
-          }
-          const ul = document.createElement("ul");
-          ul.className = "gesture-list";
-          GESTURES.forEach((g) => {
-            const li = document.createElement("li");
-            li.className = "gesture-item";
-            const k = document.createElement("span");
-            k.className = "gesture-key";
-            k.textContent = g.key;
-            const t = document.createElement("span");
-            t.textContent = g.text;
-            li.appendChild(k);
-            li.appendChild(t);
-            ul.appendChild(li);
+        if (state.mobileCat === "toys" && TOYS.length > 0) {
+          mobDrawerHeading.textContent = "⚡ All " + TOYS.length + " Physics Toys";
+          const matchedToys = TOYS.filter((t) => matchesToyQuery(t, state.mobileQuery));
+          const sec = document.createElement("div");
+          sec.className = "mob-cat-section";
+          const grid = document.createElement("div");
+          grid.className = "mob-grid";
+          matchedToys.forEach((toy) => {
+            const isToyActive = WORKBENCH_APP_ID && state.activeAppId === WORKBENCH_APP_ID && state.activeToyIndex === toy.idx0;
+            const card = document.createElement("button");
+            card.type = "button";
+            card.className = "mob-app-card" + (isToyActive ? " active" : "");
+
+            const top = document.createElement("div");
+            top.className = "mob-card-top";
+            const s1 = document.createElement("span");
+            s1.textContent = "#" + toy.num;
+            const s2 = document.createElement("span");
+            s2.textContent = "Live";
+            top.appendChild(s1);
+            top.appendChild(s2);
+
+            const ct = document.createElement("div");
+            ct.className = "mob-card-title";
+            ct.textContent = toy.title;
+
+            const cf = document.createElement("div");
+            cf.className = "mob-card-file";
+            cf.textContent = toy.toyId;
+
+            card.appendChild(top);
+            card.appendChild(ct);
+            card.appendChild(cf);
+            card.addEventListener("click", () => selectWorkbenchToy(toy.idx0, true));
+            grid.appendChild(card);
           });
-          tipsWrap.appendChild(ul);
-          mobileDrawerContent.appendChild(tipsWrap);
+          sec.appendChild(grid);
+          mobileDrawerContent.appendChild(sec);
           return;
         }
 
@@ -1997,7 +2512,7 @@
           items.forEach((app) => {
             const card = document.createElement("button");
             card.type = "button";
-            card.className = "mob-app-card" + (app.id === state.activeAppId ? " active" : "");
+            card.className = "mob-app-card" + (app.id === state.activeAppId && state.activeToyIndex === null ? " active" : "");
             card.id = "mob-app-" + app.id;
             card.setAttribute("data-app-id", app.id);
 
@@ -2029,6 +2544,38 @@
           sec.appendChild(grid);
           mobileDrawerContent.appendChild(sec);
         });
+
+        if (state.mobileCat === CATEGORIES[CATEGORIES.length - 1]?.id) {
+          const app = getActiveApp();
+          const tipsWrap = document.createElement("div");
+          tipsWrap.className = "insp-card";
+          if (app) {
+            const lbl = document.createElement("div");
+            lbl.className = "insp-label";
+            lbl.textContent = "Multi-Touch Gestures · Active #" + app.idx;
+            const tip = document.createElement("div");
+            tip.className = "insp-tip-box";
+            tip.textContent = app.touchTip;
+            tipsWrap.appendChild(lbl);
+            tipsWrap.appendChild(tip);
+          }
+          const ul = document.createElement("ul");
+          ul.className = "gesture-list";
+          GESTURES.forEach((g) => {
+            const li = document.createElement("li");
+            li.className = "gesture-item";
+            const k = document.createElement("span");
+            k.className = "gesture-key";
+            k.textContent = g.key;
+            const t = document.createElement("span");
+            t.textContent = g.text;
+            li.appendChild(k);
+            li.appendChild(t);
+            ul.appendChild(li);
+          });
+          tipsWrap.appendChild(ul);
+          mobileDrawerContent.appendChild(tipsWrap);
+        }
       }
 
       function setMobileDrawerOpen(open) {
@@ -2044,6 +2591,7 @@
         if (state.locked) return;
         const app = getActiveApp();
         if (!app) return;
+        const toyObj = getActiveToyObj();
 
         const myToken = ++state.switchToken;
         state.parked = false;
@@ -2073,21 +2621,31 @@
           }
 
           state.activeBlobUrl = blobUrl;
+          let frameSrc = blobUrl;
+          if (WORKBENCH_APP_ID && app.id === WORKBENCH_APP_ID && toyObj) {
+            frameSrc = blobUrl + "#toy=" + encodeURIComponent(toyObj.toyId);
+          }
 
           let loadDone = false;
           const onLoaded = () => {
             if (loadDone || myToken !== state.switchToken || state.locked) return;
             loadDone = true;
             flushOverlay.hidden = true;
-            setGpuBadgeState("active", "GPU: 1/1 Context");
+            setGpuBadgeState("active", "GPU: 1/1");
+            if (WORKBENCH_APP_ID && app.id === WORKBENCH_APP_ID) {
+              state.workbenchReadyInFrame = true;
+              if (toyObj) {
+                dispatchToySelectionToFrame(toyObj);
+              }
+            }
           };
           simFrame.addEventListener("load", onLoaded, { once: true });
-          simFrame.setAttribute("src", blobUrl);
-          setTimeout(onLoaded, 1200);
+          simFrame.setAttribute("src", frameSrc);
+          setTimeout(onLoaded, 600);
         } catch (err) {
           if (myToken !== state.switchToken || state.locked) return;
           flushTitleText.textContent = "Decryption Error";
-          flushDescText.textContent = (err && err.message) ? err.message : "Could not decrypt module payload.";
+          flushDescText.textContent = (err && err.message) ? err.message : "Failed to decrypt payload.";
           flushOverlay.hidden = false;
           setGpuBadgeState("parked", "Error");
         }
@@ -2097,36 +2655,76 @@
         if (state.locked) return;
         const myToken = ++state.switchToken;
         state.parked = true;
-        setGpuBadgeState("flushing", "Unloading GPU…");
+        setGpuBadgeState("flushing", "Unload…");
         const ok = await unloadToAboutBlank(myToken);
         if (!ok) return;
         flushTitleText.textContent = "WebGL2 Context Parked (about:blank)";
-        flushDescText.textContent = "Active GPU framebuffers and Blob URL released. Click Park again or select any module to resume.";
+        flushDescText.textContent = "Active Blob URL revoked and GPU memory released. Select any module or click Park to resume.";
         flushOverlay.hidden = false;
-        setGpuBadgeState("parked", "GPU: 0/1 Parked");
+        setGpuBadgeState("parked", "GPU: 0/1");
       }
 
       function selectApp(appId, closeMobileSheet) {
         if (state.locked || !APPS.some((a) => a.id === appId)) return;
+        const switchingApp = state.activeAppId !== appId;
         state.activeAppId = appId;
+        if (appId !== WORKBENCH_APP_ID) {
+          state.activeToyIndex = null;
+        }
         syncHash();
         renderDesktopList();
         renderMobileDrawer();
         if (closeMobileSheet) setMobileDrawerOpen(false);
-        loadActiveSimulator();
+        if (switchingApp || state.parked || !state.activeBlobUrl) {
+          loadActiveSimulator();
+        } else {
+          updateMetadataUI();
+        }
+      }
+
+      function selectWorkbenchToy(toyIndex, closeMobileSheet) {
+        if (state.locked || !WORKBENCH_APP_ID || !TOYS.length) return;
+        const idx0 = Number(toyIndex);
+        if (isNaN(idx0) || idx0 < 0 || idx0 >= TOYS.length) return;
+        const toyObj = TOYS[idx0];
+        const alreadyMounted = (
+          state.activeAppId === WORKBENCH_APP_ID &&
+          !state.parked &&
+          state.workbenchReadyInFrame &&
+          Boolean(state.activeBlobUrl) &&
+          Boolean(simFrame.contentWindow)
+        );
+
+        state.activeAppId = WORKBENCH_APP_ID;
+        state.activeToyIndex = idx0;
+        syncHash();
+        updateMetadataUI();
+        renderDesktopList();
+        renderMobileDrawer();
+        if (closeMobileSheet) setMobileDrawerOpen(false);
+
+        if (alreadyMounted) {
+          dispatchToySelectionToFrame(toyObj);
+        } else {
+          loadActiveSimulator();
+        }
       }
 
       async function popOutCurrentBlob() {
         if (state.locked) return;
         const app = getActiveApp();
         if (!app) return;
+        const toyObj = getActiveToyObj();
         try {
           const { plainBytes } = await fetchAndDecrypt("./vault/" + app.enc);
           const htmlBytes = await maybeGunzip(plainBytes);
           const blob = new Blob([htmlBytes], { type: "text/html;charset=utf-8" });
           const url = URL.createObjectURL(blob);
           state.popoutUrls.push(url);
-          window.open(url, "_blank", "noopener");
+          const target = (WORKBENCH_APP_ID && app.id === WORKBENCH_APP_ID && toyObj)
+            ? (url + "#toy=" + encodeURIComponent(toyObj.toyId))
+            : url;
+          window.open(target, "_blank", "noopener");
         } catch (_) {}
       }
 
@@ -2135,6 +2733,9 @@
         state.locked = true;
         state.parked = true;
         state.drawerOpen = false;
+        state.scopeOpen = false;
+        scopeBackdrop.hidden = true;
+        btnScopeOverview.classList.remove("active");
         mobileAppDrawer.classList.remove("open");
         document.body.classList.remove("mobile-immersive");
 
@@ -2144,8 +2745,12 @@
         MANIFEST = null;
         CATEGORIES = [];
         APPS = [];
+        TOYS = [];
+        SCOPE = null;
         GESTURES = [];
+        WORKBENCH_APP_ID = "";
         state.activeAppId = "";
+        state.activeToyIndex = null;
         state.desktopCat = "all";
         state.desktopQuery = "";
         state.mobileCat = "all";
@@ -2171,11 +2776,16 @@
         document.title = "Private Technical Preview";
         brandTitle.textContent = "Private Technical Preview";
         brandSub.textContent = "Encrypted Session";
+        hudTourPos.textContent = "—";
         hudActiveFile.textContent = "—";
+        quickToySelect.innerHTML = '<option value="">⚡ Jump: Subsystems…</option>';
         desktopCatPills.innerHTML = "";
         desktopAppList.innerHTML = "";
         mobileDrawerContent.innerHTML = "";
         mobileBottomTabs.innerHTML = "";
+        scopeModalHeading.textContent = "";
+        scopeModalSub.textContent = "";
+        pillarsGrid.innerHTML = "";
         inspCatTag.textContent = "";
         inspAppTitle.textContent = "";
         inspAppDesc.textContent = "";
@@ -2259,19 +2869,33 @@
           MANIFEST = parsed;
           CATEGORIES = Array.isArray(parsed.categories) ? parsed.categories : [];
           APPS = parsed.apps;
+          TOYS = Array.isArray(parsed.toys) ? parsed.toys : [];
+          SCOPE = parsed.scope || null;
           GESTURES = Array.isArray(parsed.gestures) ? parsed.gestures : [];
+          WORKBENCH_APP_ID = parsed.workbenchAppId || (APPS.find((a) => a.idx === "10")?.id || "");
           state.activeAppId = APPS[0].id;
+          state.activeToyIndex = null;
+          state.preset = window.innerWidth > 900 ? "full" : "iphone";
           state.locked = false;
 
-          // Optional hash routing after unlock
+          // Optional query/hash routing after unlock
           try {
-            const rawHash = (window.location.hash || "").replace(/^#/, "");
-            if (rawHash) {
-              const params = new URLSearchParams(rawHash);
-              const qApp = params.get("app");
-              const qVp = params.get("vp");
-              if (qApp && APPS.some((a) => a.id === qApp)) state.activeAppId = qApp;
-              if (qVp && VIEWPORT_PRESETS[qVp]) state.preset = qVp;
+            const sp = new URLSearchParams(window.location.search || "");
+            const hp = new URLSearchParams((window.location.hash || "").replace(/^#/, ""));
+            const qVp = sp.get("device") || sp.get("vp") || hp.get("device") || hp.get("vp");
+            const qApp = sp.get("app") || hp.get("app");
+            const qToy = sp.get("toy") || hp.get("toy");
+            if (qVp && VIEWPORT_PRESETS[qVp]) state.preset = qVp;
+            if (qApp && APPS.some((a) => a.id === qApp)) state.activeAppId = qApp;
+            if (qToy !== null && qToy !== "" && WORKBENCH_APP_ID && TOYS.length > 0) {
+              const parsedToyNum = parseInt(String(qToy).replace(/^#|^toy_/i, ""), 10);
+              if (!isNaN(parsedToyNum) && parsedToyNum >= 1 && parsedToyNum <= TOYS.length) {
+                state.activeAppId = WORKBENCH_APP_ID;
+                state.activeToyIndex = parsedToyNum - 1;
+              }
+            }
+            if (sp.get("scope") === "1" || hp.get("scope") === "1") {
+              state.scopeOpen = true;
             }
           } catch (_) {}
 
@@ -2287,6 +2911,7 @@
 
           document.body.classList.remove("vault-locked");
           buildCategoryControls();
+          setScopeModalOpen(state.scopeOpen);
           renderDesktopList();
           renderMobileDrawer();
           updateViewportGeometry();
@@ -2310,9 +2935,48 @@
       document.getElementById("btn-vault-lock").addEventListener("click", lockVault);
       document.getElementById("btn-mobile-vault-lock").addEventListener("click", lockVault);
 
+      // Wire Sidebar & Scope Controls
+      btnToggleSidebar.addEventListener("click", () => {
+        if (state.locked) return;
+        const hidden = leftSidebar.classList.toggle("collapsed");
+        btnToggleSidebar.classList.toggle("active-toggle", !hidden);
+        updateViewportGeometry();
+      });
+
+      btnScopeOverview.addEventListener("click", () => {
+        if (state.locked) return;
+        setScopeModalOpen(!state.scopeOpen);
+      });
+
+      document.getElementById("btn-mobile-scope").addEventListener("click", () => {
+        if (state.locked) return;
+        setMobileDrawerOpen(false);
+        setScopeModalOpen(true);
+      });
+
+      document.getElementById("btn-scope-close").addEventListener("click", () => {
+        setScopeModalOpen(false);
+      });
+
+      btnScopeStartTour.addEventListener("click", () => {
+        if (state.locked || !APPS.length) return;
+        setScopeModalOpen(false);
+        selectApp(APPS[0].id, false);
+      });
+
+      scopeBackdrop.addEventListener("click", (e) => {
+        if (e.target === scopeBackdrop) setScopeModalOpen(false);
+      });
+
+      quickToySelect.addEventListener("change", () => {
+        if (state.locked || quickToySelect.value === "") return;
+        selectWorkbenchToy(Number(quickToySelect.value), false);
+      });
+
       // Wire Viewport Preset Buttons
       document.querySelectorAll(".vp-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
+          if (state.locked) return;
           const p = btn.getAttribute("data-preset");
           if (!VIEWPORT_PRESETS[p]) return;
           state.preset = p;
@@ -2323,12 +2987,14 @@
 
       const btnScaleFit = document.getElementById("btn-scale-fit");
       btnScaleFit.addEventListener("click", () => {
+        if (state.locked) return;
         state.scaleFit = !state.scaleFit;
         btnScaleFit.classList.toggle("active-toggle", state.scaleFit);
         updateViewportGeometry();
       });
 
       document.getElementById("btn-park-gpu").addEventListener("click", () => {
+        if (state.locked) return;
         if (state.parked) {
           loadActiveSimulator();
         } else {
@@ -2354,8 +3020,10 @@
         selectApp(APPS[nextIdx].id, false);
       });
 
-      document.getElementById("btn-toggle-inspector").addEventListener("click", () => {
-        rightInspector.classList.toggle("collapsed");
+      btnToggleInspector.addEventListener("click", () => {
+        if (state.locked) return;
+        const isCollapsed = rightInspector.classList.toggle("collapsed");
+        btnToggleInspector.classList.toggle("active-toggle", !isCollapsed);
         updateViewportGeometry();
       });
 
@@ -2380,6 +3048,7 @@
       });
 
       document.getElementById("btn-mobile-immersive").addEventListener("click", function () {
+        if (state.locked) return;
         const active = document.body.classList.toggle("mobile-immersive");
         this.textContent = active ? "⊞ Tabs" : "⛶ Full";
         setMobileDrawerOpen(false);
@@ -2388,26 +3057,32 @@
 
       inputMobileSearch.addEventListener("input", () => {
         state.mobileQuery = inputMobileSearch.value.trim();
-        if (state.mobileCat === "tips") state.mobileCat = "all";
         renderMobileDrawer();
       });
 
       window.addEventListener("keydown", (e) => {
         if (state.locked) return;
         const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : "";
-        if (tag === "input" || tag === "textarea") {
+        if (tag === "input" || tag === "textarea" || tag === "select") {
           if (e.key === "Escape") e.target.blur();
           return;
         }
-        if (e.key === "/") {
+        if (e.key === "Escape") {
+          if (state.scopeOpen) {
+            setScopeModalOpen(false);
+            return;
+          }
+          if (state.drawerOpen) {
+            setMobileDrawerOpen(false);
+            return;
+          }
+        } else if (e.key === "/") {
           e.preventDefault();
           if (window.innerWidth > 900) inputDesktopSearch.focus();
         } else if (e.key === "[") {
           document.getElementById("btn-prev-app").click();
         } else if (e.key === "]") {
           document.getElementById("btn-next-app").click();
-        } else if (e.key === "Escape" && state.drawerOpen) {
-          setMobileDrawerOpen(false);
         }
       });
 
